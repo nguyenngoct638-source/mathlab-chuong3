@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathLab · Góc Tam Diện S(abc) — Tổng Hợp Ký Hiệu</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EFEA;
+      --surface-code: #1E1E24;
+      --text: #1A1918;
+      --text-muted: #6B6661;
+      --border: #E6E0D8;
+      --accent: #E85D4A;
+      --accent-soft: rgba(232, 93, 74, 0.14);
+      --orig: #1B365D;
+      --orig-soft: rgba(27, 54, 93, 0.11);
+      --plane: #0EA5E9;
+      --plane-soft: rgba(14, 165, 233, 0.15);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --amber: #D97706;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141416;
+      --surface: #1C1C20;
+      --surface-muted: #26262B;
+      --surface-code: #111114;
+      --text: #F3F2EF;
+      --text-muted: #9E9A94;
+      --border: #2E2E35;
+      --accent: #FF6B57;
+      --accent-soft: rgba(255, 107, 87, 0.18);
+      --orig: #60A5FA;
+      --orig-soft: rgba(96, 165, 250, 0.15);
+      --plane: #38BDF8;
+      --plane-soft: rgba(56, 189, 248, 0.15);
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.18);
+      --amber: #FBBF24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .topbar {
+      height: 62px; border-bottom: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--accent); transform: rotate(45deg); }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-icon, .nav-link {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 13px; border-radius: 8px; font-size: 13.5px; cursor: pointer;
+      text-decoration: none; transition: 0.15s;
+    }
+    .btn-icon:hover, .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .container {
+      max-width: 1720px; width: 96%; margin: 0 auto; padding: 20px 28px;
+      display: grid; grid-template-columns: 1.65fr 1fr; gap: 26px; align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .container { grid-template-columns: 1fr; width: 100%; padding: 16px; }
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px;
+    }
+
+    .lesson-meta {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--orig); margin-bottom: 4px;
+    }
+    .lesson-title { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+
+    .diagram-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .diagram-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; flex-wrap: wrap; gap: 10px;
+    }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .slider-wrap {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface-muted); padding: 6px 12px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600;
+    }
+    .slider-wrap input[type="range"] { accent-color: var(--accent); cursor: pointer; width: 105px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--surface-muted); color: var(--text);
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pair-toggle {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--surface-muted);
+      font-size: 13px; font-weight: 700; cursor: pointer; user-select: none;
+      transition: 0.15s;
+    }
+    .pair-toggle input { cursor: pointer; width: 15px; height: 15px; }
+
+    svg.scene {
+      width: 100%; height: auto; display: block;
+      background: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 20px 20px; border-radius: 10px;
+      cursor: grab; touch-action: none; user-select: none;
+    }
+    .pair-strip {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+    .legend-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-top: 10px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .legend-items { display: flex; gap: 14px; flex-wrap: wrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .badge {
+      display: inline-block; font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; padding: 4px 9px; border-radius: 6px;
+      background: var(--accent-soft); color: var(--accent); margin-bottom: 8px;
+    }
+    .step-heading { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .step-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; }
+    .step-desc .katex { font-size: 1.02em; color: var(--text); }
+    .callout {
+      background: var(--surface-muted); border-left: 3px solid var(--accent);
+      padding: 11px 14px; border-radius: 0 8px 8px 0; font-size: 14.5px;
+    }
+    .callout-title { font-weight: 700; color: var(--accent); font-size: 11.5px; text-transform: uppercase; margin-bottom: 3px; }
+
+    .formula-card {
+      background: var(--surface-code); color: #E5E7EB;
+      border-radius: 14px; padding: 18px 20px; font-size: 14.5px;
+    }
+    .formula-card-title { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #9CA3AF; margin-bottom: 10px; }
+    .formula-line { padding: 7px 11px; border-radius: 6px; margin-bottom: 5px; overflow-x: auto; }
+    .formula-line.highlight { background: rgba(232, 93, 74, 0.16); border-left: 3px solid var(--accent); }
+
+    .metrics-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 10px; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .metric-item { background: var(--surface-muted); padding: 9px 11px; border-radius: 10px; }
+    .metric-label { font-size: 11.5px; color: var(--text-muted); }
+    .metric-val { font-size: 15.5px; font-weight: 700; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>MathLab · Góc Tam Diện S(abc)</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="nav-link" href="chuong3-hub.html">☰ Hub Chương III</a>
+      <a class="nav-link" href="tam-dien-doi-cuc.html">Tiếp: Tam diện đối cực →</a>
+      <button class="btn-icon" id="themeToggle">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="lesson-meta">1.1.1 · Slide 8 (ppx 4) · Tổng hợp ký hiệu Góc tam diện</div>
+      <h1 class="lesson-title">Góc tam diện S(abc) &amp; 3 cặp góc đối ứng</h1>
+
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <div class="controls-row">
+            <div class="slider-wrap">
+              <span>Góc mở φ = <strong id="phiLabel" style="color:var(--orig)">48°</strong></span>
+              <input type="range" id="phiSlider" min="24" max="52" step="1" value="48" />
+            </div>
+            <div class="slider-wrap">
+              <span>Lệch tia Sb = <strong id="skewLabel" style="color:var(--amber)">0°</strong></span>
+              <input type="range" id="skewSlider" min="-20" max="20" step="1" value="0" />
+            </div>
+          </div>
+          <div class="controls-row">
+            <button class="btn-icon" id="resetCamBtn" style="padding:5px 11px;border-radius:999px;font-weight:600">↺ Góc chuẩn</button>
+          </div>
+        </div>
+
+        <svg class="scene" viewBox="0 0 860 540" id="svgScene">
+          <g id="world" transform="translate(430, 128)"></g>
+        </svg>
+
+        <!-- Toggle corresponding opposite angle pairs -->
+        <div class="pair-strip" id="pairToggles">
+          <span style="font-size:13px;font-weight:700;color:var(--text-muted)">Bật / Tắt cặp góc tương ứng:</span>
+          <label class="pair-toggle" style="color:var(--accent);border-color:var(--accent)">
+            <input type="checkbox" id="chkPairA" checked style="accent-color:var(--accent)" />
+            <span>Cặp (α, A) · cạnh Sa</span>
+          </label>
+          <label class="pair-toggle" style="color:var(--green);border-color:var(--green)">
+            <input type="checkbox" id="chkPairB" checked style="accent-color:var(--green)" />
+            <span>Cặp (β, B) · cạnh Sb</span>
+          </label>
+          <label class="pair-toggle" style="color:var(--plane);border-color:var(--plane)">
+            <input type="checkbox" id="chkPairC" checked style="accent-color:var(--plane)" />
+            <span>Cặp (γ, C) · cạnh Sc</span>
+          </label>
+          <button class="pill-btn" id="btnAllOn">Bật tất cả</button>
+          <button class="pill-btn" id="btnAllOff">Tắt hết</button>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-items">
+            <span class="legend-item" style="color:var(--orig)"><span class="swatch" style="background:var(--orig)"></span>3 cạnh Sa, Sb, Sc (nét đứt = khuất)</span>
+            <span class="legend-item" style="color:var(--accent)"><span class="swatch" style="background:var(--accent)"></span>Cặp (α, A)</span>
+            <span class="legend-item" style="color:var(--green)"><span class="swatch" style="background:var(--green)"></span>Cặp (β, B)</span>
+            <span class="legend-item" style="color:var(--plane)"><span class="swatch" style="background:var(--plane)"></span>Cặp (γ, C)</span>
+          </div>
+          <span>Kéo chuột xoay 3D · Phần bị che tự động chuyển nét đứt</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <span class="badge">Tổng hợp · Slide 8</span>
+        <h2 class="step-heading">Cấu tạo &amp; 3 cặp góc đối ứng</h2>
+        <div class="step-desc" id="summaryDesc"></div>
+        <div class="callout">
+          <div class="callout-title">Quy ước đồng màu để dễ nhớ</div>
+          <div id="calloutBody"></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-card-title">Ký hiệu lý thuyết chuẩn</div>
+        <div class="formula-line highlight" id="f1"></div>
+        <div class="formula-line" id="f2"></div>
+        <div class="formula-line" id="f3"></div>
+        <div class="formula-line" id="f4"></div>
+      </div>
+
+      <div class="card">
+        <div class="metrics-section-title">Số đo trực tiếp của 6 góc</div>
+        <div class="metrics-grid" id="metricsGrid"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const RAD = Math.PI / 180;
+    const DEG = 180 / Math.PI;
+    const v3 = {
+      add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]],
+      sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]],
+      scale: (a, s) => [a[0]*s, a[1]*s, a[2]*s],
+      dot: (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2],
+      norm: (a) => Math.hypot(a[0], a[1], a[2]),
+      unit: (a) => { const n = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/n, a[1]/n, a[2]/n]; }
+    };
+
+    function angleBetween(u, w) {
+      return Math.acos(Math.max(-1, Math.min(1, v3.dot(v3.unit(u), v3.unit(w))))) * DEG;
+    }
+
+    function dihedralAngle(uEdge, u1, u2) {
+      const p1 = v3.unit(v3.sub(u1, v3.scale(uEdge, v3.dot(u1, uEdge))));
+      const p2 = v3.unit(v3.sub(u2, v3.scale(uEdge, v3.dot(u2, uEdge))));
+      return { deg: angleBetween(p1, p2), p1, p2 };
+    }
+
+    const DEFAULT_CAM = { yaw: 0.12, pitch: 0.22 };
+    let camYaw = DEFAULT_CAM.yaw;
+    let camPitch = DEFAULT_CAM.pitch;
+    let camZoom = 1.28;
+    let camAnimId = null;
+
+    function project3D(p) {
+      const [X, Y, Z] = p;
+      const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+      const x1 = X * cy - Y * sy, y1 = X * sy + Y * cy;
+      const cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+      return { x: x1 * camZoom, y: (y1 * sp - Z * cp) * camZoom, depth: (y1 * cp + Z * sp) * camZoom };
+    }
+
+    function animateCamera(ty, tp) {
+      if (camAnimId) cancelAnimationFrame(camAnimId);
+      const sy = camYaw, sp = camPitch, t0 = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - t0) / 440);
+        const e = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+        camYaw = sy + (ty - sy)*e; camPitch = sp + (tp - sp)*e;
+        renderScene();
+        if (t < 1) camAnimId = requestAnimationFrame(tick);
+      }
+      camAnimId = requestAnimationFrame(tick);
+    }
+
+    function svgEl(tag, attrs) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    // ---------- Automatic Hidden-Line Occlusion Engine ----------
+    function pointInTri2D(px, py, t0, t1, t2) {
+      const denom = (t1.y - t2.y) * (t0.x - t2.x) + (t2.x - t1.x) * (t0.y - t2.y);
+      if (Math.abs(denom) < 1e-4) return null;
+      const w0 = ((t1.y - t2.y) * (px - t2.x) + (t2.x - t1.x) * (py - t2.y)) / denom;
+      const w1 = ((t2.y - t0.y) * (px - t2.x) + (t0.x - t2.x) * (py - t2.y)) / denom;
+      const w2 = 1 - w0 - w1;
+      const eps = 0.008;
+      if (w0 > eps && w1 > eps && w2 > eps) {
+        return w0 * t0.depth + w1 * t1.depth + w2 * t2.depth;
+      }
+      return null;
+    }
+
+    function splitSegmentByOcclusion(pStart, pEnd, keyA, keyB, occluders) {
+      const N = 32;
+      const runs = [];
+      let curHidden = null, curPts = [];
+      for (let i = 0; i < N; i++) {
+        const t0 = i/N, t1 = (i+1)/N, tm = (t0+t1)*0.5;
+        const a3 = v3.add(pStart, v3.scale(v3.sub(pEnd, pStart), t0));
+        const b3 = v3.add(pStart, v3.scale(v3.sub(pEnd, pStart), t1));
+        const m3 = v3.add(pStart, v3.scale(v3.sub(pEnd, pStart), tm));
+        const mp = project3D(m3);
+        let hidden = false;
+        for (const tri of occluders) {
+          if (keyA && keyB && tri.keys.includes(keyA) && tri.keys.includes(keyB)) continue;
+          const td = pointInTri2D(mp.x, mp.y, tri.p[0], tri.p[1], tri.p[2]);
+          if (td !== null && td > mp.depth + 2.0) { hidden = true; break; }
+        }
+        const pa = project3D(a3), pb = project3D(b3);
+        if (curHidden === null) { curHidden = hidden; curPts = [pa, pb]; }
+        else if (curHidden === hidden) curPts.push(pb);
+        else { runs.push({ hidden: curHidden, pts: curPts }); curHidden = hidden; curPts = [pa, pb]; }
+      }
+      if (curPts.length > 0) runs.push({ hidden: curHidden, pts: curPts });
+      return runs;
+    }
+
+    function drawOccludedSeg(parent, p1, p2, k1, k2, occluders, color, width, opacity = 1) {
+      const runs = splitSegmentByOcclusion(p1, p2, k1, k2, occluders);
+      runs.forEach(run => {
+        const d = run.pts.map((pt, idx) => `${idx === 0 ? "M" : "L"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
+        parent.appendChild(svgEl("path", {
+          d, fill: "none", stroke: color, "stroke-width": width, "stroke-linecap": "round",
+          "stroke-dasharray": run.hidden ? "6,4" : "none",
+          opacity: run.hidden ? opacity * 0.72 : opacity
+        }));
+      });
+    }
+
+    function drawArrowHead(parent, pFrom, pTo, color, opacity = 1, size = 13) {
+      const a = project3D(pFrom), b = project3D(pTo);
+      const dx = b.x - a.x, dy = b.y - a.y, ln = Math.hypot(dx, dy);
+      if (ln < 1e-3) return;
+      const ux = dx/ln, uy = dy/ln, nx = -uy, ny = ux;
+      const pts = `${b.x.toFixed(1)},${b.y.toFixed(1)} ${(b.x-ux*size+nx*size*0.42).toFixed(1)},${(b.y-uy*size+ny*size*0.42).toFixed(1)} ${(b.x-ux*size-nx*size*0.42).toFixed(1)},${(b.y-uy*size-ny*size*0.42).toFixed(1)}`;
+      parent.appendChild(svgEl("polygon", { points: pts, fill: color, opacity }));
+    }
+
+    function draw3DSector(parent, v1, v2, r, fill, stroke, lbl, lblCol, origin = [0,0,0]) {
+      const u1 = v3.unit(v1), u2 = v3.unit(v2);
+      const d = Math.max(-1, Math.min(1, v3.dot(u1, u2)));
+      const ang = Math.acos(d);
+      const perpR = v3.sub(u2, v3.scale(u1, d));
+      if (v3.norm(perpR) < 1e-4) return;
+      const perp = v3.unit(perpR);
+      const p0 = project3D(origin);
+      const arc = [];
+      for (let i = 0; i <= 26; i++) {
+        const th = (i/26)*ang;
+        arc.push(project3D(v3.add(origin, v3.scale(v3.add(v3.scale(u1, Math.cos(th)), v3.scale(perp, Math.sin(th))), r))));
+      }
+      const poly = [`${p0.x.toFixed(1)},${p0.y.toFixed(1)}`, ...arc.map(x=>`${x.x.toFixed(1)},${x.y.toFixed(1)}`)].join(" ");
+      parent.appendChild(svgEl("polygon", { points: poly, fill }));
+      parent.appendChild(svgEl("polyline", { points: arc.map(x=>`${x.x.toFixed(1)},${x.y.toFixed(1)}`).join(" "), fill: "none", stroke, "stroke-width": "2.4" }));
+      if (lbl) {
+        const bis = v3.unit(v3.add(u1, u2));
+        const lp = project3D(v3.add(origin, v3.scale(bis, r * 0.65)));
+        const t = svgEl("text", {
+          x: lp.x.toFixed(1), y: (lp.y + 5).toFixed(1),
+          "text-anchor": "middle", "font-size": "15", "font-weight": "700", "font-style": "italic",
+          "font-family": "Georgia, serif", fill: lblCol,
+          style: "paint-order:stroke;stroke:var(--surface);stroke-width:3.5px"
+        });
+        t.textContent = lbl;
+        parent.appendChild(t);
+      }
+    }
+
+    function drawRA(parent, u1, u2, color, size, origin) {
+      const a1 = v3.unit(u1), a2 = v3.unit(u2);
+      const p1 = project3D(v3.add(origin, v3.scale(a1, size)));
+      const p12 = project3D(v3.add(origin, v3.scale(v3.add(a1, a2), size)));
+      const p2 = project3D(v3.add(origin, v3.scale(a2, size)));
+      parent.appendChild(svgEl("polyline", {
+        points: `${p1.x.toFixed(1)},${p1.y.toFixed(1)} ${p12.x.toFixed(1)},${p12.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`,
+        fill: "none", stroke: color, "stroke-width": "1.7"
+      }));
+    }
+
+    function renderScene() {
+      const phi = parseFloat(document.getElementById("phiSlider").value);
+      const skew = parseFloat(document.getElementById("skewSlider").value);
+      document.getElementById("phiLabel").textContent = `${phi}°`;
+      document.getElementById("skewLabel").textContent = `${skew > 0 ? "+" : ""}${skew}°`;
+
+      const showPairA = document.getElementById("chkPairA").checked;
+      const showPairB = document.getElementById("chkPairB").checked;
+      const showPairC = document.getElementById("chkPairC").checked;
+
+      const thA = 215*RAD, thB = (95 + skew)*RAD, thC = -25*RAD;
+      const phA = phi*RAD, phB = Math.max(22, Math.min(56, phi - skew*0.25))*RAD, phC = phi*RAD;
+      const ua = [Math.sin(phA)*Math.cos(thA), Math.sin(phA)*Math.sin(thA), -Math.cos(phA)];
+      const ub = [Math.sin(phB)*Math.cos(thB), Math.sin(phB)*Math.sin(thB), -Math.cos(phB)];
+      const uc = [Math.sin(phC)*Math.cos(thC), Math.sin(phC)*Math.sin(thC), -Math.cos(phC)];
+
+      const S = [0, 0, 0];
+      const L_tri = 210, L_ray = 275;
+      const A = v3.scale(ua, L_tri), B = v3.scale(ub, L_tri), C = v3.scale(uc, L_tri);
+      const aEnd = v3.scale(ua, L_ray), bEnd = v3.scale(ub, L_ray), cEnd = v3.scale(uc, L_ray);
+
+      const world = document.getElementById("world");
+      world.innerHTML = "";
+
+      const faces = [
+        { keys: ["S","A","B"], pts3: [S, A, B], fill: "var(--orig-soft)" },
+        { keys: ["S","B","C"], pts3: [S, B, C], fill: "var(--orig-soft)" },
+        { keys: ["S","C","A"], pts3: [S, C, A], fill: "var(--orig-soft)" }
+      ].map(f => {
+        const p = f.pts3.map(project3D);
+        return { ...f, p, avgDepth: (p[0].depth + p[1].depth + p[2].depth)/3 };
+      });
+
+      // Layer 1: Semi-transparent faces sorted back-to-front
+      [...faces].sort((x, y) => x.avgDepth - y.avgDepth).forEach(f => {
+        world.appendChild(svgEl("polygon", {
+          points: f.p.map(pt=>`${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" "),
+          fill: f.fill, stroke: "none"
+        }));
+      });
+
+      const dihA = dihedralAngle(ua, ub, uc);
+      const dihB = dihedralAngle(ub, uc, ua);
+      const dihC = dihedralAngle(uc, ua, ub);
+
+      // Prepare active dihedral cross-sections matching each pair toggle
+      const pairSpecs = [
+        { active: showPairA, key: "A", faceLbl: "α", kE: "A", k1: "B", k2: "C", uE: ua, u1: ub, u2: uc, d: dihA, fR: 64, col: "var(--accent)", fill: "rgba(232,93,74,0.25)", planeFill: "rgba(232,93,74,0.10)" },
+        { active: showPairB, key: "B", faceLbl: "β", kE: "B", k1: "C", k2: "A", uE: ub, u1: uc, u2: ua, d: dihB, fR: 50, col: "var(--green)",  fill: "rgba(16,185,129,0.25)", planeFill: "rgba(16,185,129,0.10)" },
+        { active: showPairC, key: "C", faceLbl: "γ", kE: "C", k1: "A", k2: "B", uE: uc, u1: ua, u2: ub, d: dihC, fR: 58, col: "var(--plane)",  fill: "rgba(14,165,233,0.25)", planeFill: "rgba(14,165,233,0.10)" }
+      ];
+
+      const dihActive = [];
+      pairSpecs.forEach(it => {
+        if (!it.active) return;
+        const dist = 152;
+        const legLen = 74;
+        const M = v3.scale(it.uE, dist);
+        const P1 = v3.add(M, v3.scale(it.d.p1, legLen));
+        const P2 = v3.add(M, v3.scale(it.d.p2, legLen));
+        dihActive.push({ ...it, M, P1, P2 });
+      });
+
+      // Layer 2: Dihedral cross-section planes & perpendicular legs
+      dihActive.forEach(it => {
+        const qM = project3D(it.M), q1 = project3D(it.P1), q2 = project3D(it.P2);
+        world.appendChild(svgEl("polygon", {
+          points: `${qM.x.toFixed(1)},${qM.y.toFixed(1)} ${q1.x.toFixed(1)},${q1.y.toFixed(1)} ${q2.x.toFixed(1)},${q2.y.toFixed(1)}`,
+          fill: it.planeFill, stroke: "none"
+        }));
+        drawOccludedSeg(world, it.M, it.P1, it.kE, it.k1, faces, it.col, 2.1, 0.95);
+        drawOccludedSeg(world, it.M, it.P2, it.kE, it.k2, faces, it.col, 2.1, 0.95);
+        drawOccludedSeg(world, it.P1, it.P2, it.k1, it.k2, faces, it.col, 1.4, 0.65);
+        drawRA(world, it.uE, v3.sub(it.P1, it.M), it.col, 11, it.M);
+        drawRA(world, it.uE, v3.sub(it.P2, it.M), it.col, 11, it.M);
+      });
+
+      // Layer 3: Main rays & cross-section triangle with automatic hidden-line dashing
+      const rayGroup = svgEl("g", {});
+      [
+        [S, aEnd, "S", "A", "var(--orig)", 2.7, ua, "a"],
+        [S, bEnd, "S", "B", "var(--orig)", 2.7, ub, "b"],
+        [S, cEnd, "S", "C", "var(--orig)", 2.7, uc, "c"]
+      ].forEach(([p1, p2, k1, k2, col, w, dir, lbl]) => {
+        drawOccludedSeg(rayGroup, p1, p2, k1, k2, faces, col, w, 1);
+        drawArrowHead(rayGroup, p1, p2, col, 1, 13);
+        const lp = project3D(v3.add(p2, v3.scale(dir, 22)));
+        const txt = svgEl("text", {
+          x: lp.x.toFixed(1), y: (lp.y + 6).toFixed(1),
+          "text-anchor": "middle", "font-size": "19", "font-style": "italic", "font-weight": "700",
+          "font-family": "Georgia, serif", fill: col,
+          style: "paint-order:stroke;stroke:var(--surface);stroke-width:3.5px"
+        });
+        txt.textContent = lbl;
+        rayGroup.appendChild(txt);
+      });
+
+      [[A,B,"A","B"], [B,C,"B","C"], [C,A,"C","A"]].forEach(([p1, p2, k1, k2]) => {
+        drawOccludedSeg(rayGroup, p1, p2, k1, k2, faces, "var(--orig)", 1.7, 0.9);
+      });
+      world.appendChild(rayGroup);
+
+      // Layer 4 (Topmost): Active opposite angle pairs (face angle at S + dihedral on edge)
+      dihActive.forEach(it => {
+        draw3DSector(world, it.u1, it.u2, it.fR, it.fill, it.col, it.faceLbl, it.col, S);
+        draw3DSector(world, v3.sub(it.P1, it.M), v3.sub(it.P2, it.M), 44, it.fill, it.col, it.key, it.col, it.M);
+        [it.M, it.P1, it.P2].forEach((pt3, idx) => {
+          const pt = project3D(pt3);
+          world.appendChild(svgEl("circle", { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: idx === 0 ? "3.8" : "3.0", fill: it.col }));
+        });
+      });
+
+      // Vertex S
+      const pS = project3D(S);
+      world.appendChild(svgEl("circle", { cx: pS.x.toFixed(1), cy: pS.y.toFixed(1), r: "5.2", fill: "var(--text)" }));
+      const tS = svgEl("text", {
+        x: pS.x.toFixed(1), y: (pS.y - 16).toFixed(1),
+        "text-anchor": "middle", "font-size": "19", "font-style": "italic", "font-weight": "700",
+        "font-family": "Georgia, serif", fill: "var(--text)"
+      });
+      tS.textContent = "S";
+      world.appendChild(tS);
+
+      // Live Metrics
+      const alpha = angleBetween(ub, uc), beta = angleBetween(uc, ua), gamma = angleBetween(ua, ub);
+      const metrics = [
+        ["α = bSc (đối diện a)", `${alpha.toFixed(1)}°`, "var(--accent)"],
+        ["β = cSa (đối diện b)", `${beta.toFixed(1)}°`, "var(--green)"],
+        ["γ = aSb (đối diện c)", `${gamma.toFixed(1)}°`, "var(--plane)"],
+        ["Nhị diện A (cạnh Sa)", `${dihA.deg.toFixed(1)}°`, "var(--accent)"],
+        ["Nhị diện B (cạnh Sb)", `${dihB.deg.toFixed(1)}°`, "var(--green)"],
+        ["Nhị diện C (cạnh Sc)", `${dihC.deg.toFixed(1)}°`, "var(--plane)"]
+      ];
+      const g = document.getElementById("metricsGrid");
+      g.innerHTML = "";
+      metrics.forEach(([lbl, val, col]) => {
+        const d = document.createElement("div");
+        d.className = "metric-item";
+        d.innerHTML = `<div class="metric-label">${lbl}</div><div class="metric-val" style="color:${col}">${val}</div>`;
+        g.appendChild(d);
+      });
+    }
+
+    function renderInlineMath(container, html) {
+      const parts = html.split(/(\$[^$]+\$)/g);
+      container.innerHTML = "";
+      parts.forEach(part => {
+        const sp = document.createElement("span");
+        if (part.startsWith("$") && part.endsWith("$") && window.katex) katex.render(part.slice(1,-1), sp, { throwOnError: false });
+        else sp.innerHTML = part;
+        container.appendChild(sp);
+      });
+    }
+
+    function initStaticContent() {
+      renderInlineMath(
+        document.getElementById("summaryDesc"),
+        "Ba nửa đường thẳng $Sa, Sb, Sc$ không đồng phẳng chung gốc $S$ tạo thành <strong>góc tam diện $S(abc)$</strong>, gồm 3 góc phẳng ở đỉnh ($\\alpha, \\beta, \\gamma$) và 3 góc nhị diện tương ứng trên các cạnh ($A, B, C$)."
+      );
+      renderInlineMath(
+        document.getElementById("calloutBody"),
+        "Mỗi cặp góc phẳng và góc nhị diện <strong>đối diện nhau</strong> được tô cùng một màu để nhận diện tức thì: $(\\alpha, A)$ màu đỏ cam, $(\\beta, B)$ màu xanh lá, $(\\gamma, C)$ màu xanh dương. Bật/tắt từng cặp ngay dưới hình!"
+      );
+      const formulas = [
+        String.raw`S(abc):\; S\text{ là đỉnh},\;\; Sa, Sb, Sc\text{ là 3 cạnh}`,
+        String.raw`\text{Cặp } (\alpha, A):\; \alpha = \widehat{bSc} \leftrightarrow A \text{ (cạnh } Sa\text{)}`,
+        String.raw`\text{Cặp } (\beta, B):\; \beta = \widehat{cSa} \leftrightarrow B \text{ (cạnh } Sb\text{)}`,
+        String.raw`\text{Cặp } (\gamma, C):\; \gamma = \widehat{aSb} \leftrightarrow C \text{ (cạnh } Sc\text{)}`
+      ];
+      formulas.forEach((tex, i) => {
+        const el = document.getElementById(`f${i+1}`);
+        if (window.katex) katex.render(tex, el, { throwOnError: false });
+        else el.textContent = tex;
+      });
+    }
+
+    // Events
+    ["phiSlider", "skewSlider"].forEach(id => document.getElementById(id).addEventListener("input", renderScene));
+    ["chkPairA", "chkPairB", "chkPairC"].forEach(id => document.getElementById(id).addEventListener("change", renderScene));
+    document.getElementById("btnAllOn").onclick = () => {
+      ["chkPairA", "chkPairB", "chkPairC"].forEach(id => { document.getElementById(id).checked = true; });
+      renderScene();
+    };
+    document.getElementById("btnAllOff").onclick = () => {
+      ["chkPairA", "chkPairB", "chkPairC"].forEach(id => { document.getElementById(id).checked = false; });
+      renderScene();
+    };
+    document.getElementById("resetCamBtn").onclick = () => { camZoom = 1.28; animateCamera(DEFAULT_CAM.yaw, DEFAULT_CAM.pitch); };
+
+    const svgScene = document.getElementById("svgScene");
+    let dragging = false, lx = 0, ly = 0;
+    svgScene.addEventListener("pointerdown", e => {
+      if (camAnimId) cancelAnimationFrame(camAnimId);
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      svgScene.style.cursor = "grabbing"; svgScene.setPointerCapture(e.pointerId);
+    });
+    svgScene.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      camYaw -= (e.clientX - lx) * 0.01;
+      camPitch = Math.max(-1.35, Math.min(1.35, camPitch + (e.clientY - ly) * 0.01));
+      lx = e.clientX; ly = e.clientY;
+      renderScene();
+    });
+    svgScene.addEventListener("pointerup", () => { dragging = false; svgScene.style.cursor = "grab"; });
+    svgScene.addEventListener("wheel", e => {
+      e.preventDefault();
+      camZoom = Math.max(0.65, Math.min(1.8, camZoom - e.deltaY * 0.001));
+      renderScene();
+    }, { passive: false });
+
+    document.getElementById("themeToggle").onclick = () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isDark ? "🌙 Dark Mode" : "☀️ Light Mode";
+    };
+
+    window.addEventListener("load", () => { initStaticContent(); renderScene(); });
+  </script>
+</body>
+</html>

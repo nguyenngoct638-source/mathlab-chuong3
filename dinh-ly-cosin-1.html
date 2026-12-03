@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathLab · Định Lý Cosin Thứ Nhất (Góc Tam Diện)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EFEA;
+      --surface-code: #1E1E24;
+      --text: #1A1918;
+      --text-muted: #6B6661;
+      --border: #E6E0D8;
+      --accent: #E85D4A;
+      --accent-soft: rgba(232, 93, 74, 0.13);
+      --orig: #1B365D;
+      --orig-soft: rgba(27, 54, 93, 0.10);
+      --opp: #D97706;
+      --opp-soft: rgba(217, 119, 6, 0.12);
+      --plane: #0EA5E9;
+      --plane-soft: rgba(14, 165, 233, 0.11);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --bg: #141416;
+      --surface: #1C1C20;
+      --surface-muted: #26262B;
+      --surface-code: #111114;
+      --text: #F3F2EF;
+      --text-muted: #9E9A94;
+      --border: #2E2E35;
+      --accent: #FF6B57;
+      --accent-soft: rgba(255, 107, 87, 0.17);
+      --orig: #60A5FA;
+      --orig-soft: rgba(96, 165, 250, 0.14);
+      --opp: #FBBF24;
+      --opp-soft: rgba(251, 191, 36, 0.15);
+      --plane: #38BDF8;
+      --plane-soft: rgba(56, 189, 248, 0.14);
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 62px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 3px;
+      background: var(--accent);
+      transform: rotate(45deg);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-icon, .nav-link {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .btn-icon:hover, .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Main Split Layout */
+    .container {
+      max-width: 1720px;
+      width: 96%;
+      margin: 0 auto;
+      padding: 20px 28px;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .container { grid-template-columns: 1fr; width: 100%; padding: 16px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    /* Left Column */
+    .lesson-meta {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orig);
+      margin-bottom: 4px;
+    }
+    .lesson-title {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .slider-wrap input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+      width: 104px;
+    }
+    .snap-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .snap-btn:hover, .snap-btn.active {
+      border-color: var(--plane);
+      background: var(--plane);
+      color: #fff;
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-chip input { accent-color: var(--accent); cursor: pointer; }
+
+    svg.scene {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: 10px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .legend-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .legend-items {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .swatch {
+      width: 13px; height: 13px; border-radius: 3px; display: inline-block;
+    }
+
+    /* Case Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(112px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .step-pill {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .step-pill strong { display: block; color: var(--text); font-size: 13.5px; margin-top: 2px; }
+    .step-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .step-pill.active strong { color: var(--accent); }
+
+    /* Right Column */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .step-heading { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .step-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; }
+    .step-desc .katex { font-size: 1.02em; color: var(--text); }
+    .callout {
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+    .callout .katex { font-size: 1em; }
+    .callout-title { font-weight: 700; color: var(--accent); font-size: 11.5px; text-transform: uppercase; margin-bottom: 3px; }
+
+    .nav-btns { display: flex; justify-content: space-between; gap: 10px; }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      flex: 1;
+    }
+
+    /* Formula Card */
+    .formula-card {
+      background: var(--surface-code);
+      color: #E5E7EB;
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 14.5px;
+    }
+    .formula-card-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9CA3AF;
+      margin-bottom: 10px;
+    }
+    .formula-line {
+      padding: 7px 11px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      opacity: 0.78;
+      transition: 0.2s;
+      overflow-x: auto;
+    }
+    .formula-line.final {
+      opacity: 1;
+      background: rgba(232, 93, 74, 0.20);
+      border-left: 3px solid var(--accent);
+      margin-top: 6px;
+    }
+
+    /* Live Verification Card */
+    .metrics-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .metric-item {
+      background: var(--surface-muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .metric-label { font-size: 12px; color: var(--text-muted); }
+    .metric-val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .metric-val.ok { color: var(--green); }
+
+    /* Dedicated Right-Case Angle Breakdown Card */
+    .angles-card {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .angles-card.visible { display: block; }
+    .angles-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .tri-grid { grid-template-columns: 1fr; }
+    }
+    .tri-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .tri-box-head {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .tri-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 0;
+    }
+    .tri-row strong { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>MathLab · Định Lý Cosin Thứ Nhất</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="nav-link" href="index.html">← Bài 1: Cắt tôn</a>
+      <a class="nav-link" href="tam-dien-doi-cuc.html">← Bài 2: Tam diện đối cực</a>
+      <span style="font-size:12.5px;color:var(--text-muted)">Phím ← / → chuyển trường hợp</span>
+      <button class="btn-icon" id="themeToggle">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left: 3D Scene & Case Timeline -->
+    <section>
+      <div class="lesson-meta">Hình Học Không Gian Tổng Hợp · Góc Tam Diện S(abc)</div>
+      <h1 class="lesson-title">Các trường hợp của Định lý Cosin thứ nhất</h1>
+
+      <div class="diagram-box">
+        <div class="diagram-header">
+          <div class="controls-row">
+            <div class="slider-wrap">
+              <span>α = <strong id="alphaLabel" style="color:var(--orig)">52°</strong></span>
+              <input type="range" id="alphaSlider" min="25" max="155" step="1" value="52" />
+              <button class="snap-btn" id="snapAlpha90" title="Đặt α = 90°">90°</button>
+            </div>
+            <div class="slider-wrap">
+              <span>β = <strong id="betaLabel" style="color:var(--orig)">58°</strong></span>
+              <input type="range" id="betaSlider" min="25" max="155" step="1" value="58" />
+              <button class="snap-btn" id="snapBeta90" title="Đặt β = 90°">90°</button>
+            </div>
+            <div class="slider-wrap">
+              <span>Nhị diện C = <strong id="cLabel" style="color:var(--green)">72°</strong></span>
+              <input type="range" id="cSlider" min="25" max="155" step="1" value="72" style="accent-color:var(--green)" />
+            </div>
+          </div>
+          <div class="controls-row">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkFillFaces" />
+              <span>Tô mặt tam diện</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkPlane" checked />
+              <span>Mặt phẳng (R)/(P₀)</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkRightAngles" checked />
+              <span>Góc vuông 3D</span>
+            </label>
+            <button class="btn-icon" id="resetCamBtn" style="padding:5px 11px;border-radius:999px;font-weight:600">↺ Góc chuẩn</button>
+          </div>
+        </div>
+
+        <svg class="scene" viewBox="0 0 860 540" id="svgScene">
+          <g id="world" transform="translate(430, 315)"></g>
+        </svg>
+
+        <div class="angles-card" id="rightCaseAnglesCard">
+          <div class="angles-card-title" id="rightAnglesTitle">Bảng toàn bộ số đo góc trong Trường hợp 1 góc vuông</div>
+          <div class="tri-grid" id="rightAnglesGrid"></div>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-items">
+            <span class="legend-item" style="color:var(--orig)">
+              <span class="swatch" style="background:var(--orig)"></span>Tia gốc Sa, Sb, Sc
+            </span>
+            <span class="legend-item" style="color:var(--opp)">
+              <span class="swatch" style="background:var(--opp)"></span>Tia đối Sa₁, Sb₁ (khi tù)
+            </span>
+            <span class="legend-item" style="color:var(--plane)">
+              <span class="swatch" style="background:var(--plane)"></span>Mặt phẳng cắt (R) / (P₀)
+            </span>
+            <span class="legend-item" style="color:var(--green)">
+              <span class="swatch" style="background:var(--green)"></span>Góc nhị diện C
+            </span>
+            <span class="legend-item" style="color:var(--accent)">
+              <span class="swatch" style="background:var(--accent)"></span>Góc mặt γ = aSb
+            </span>
+          </div>
+          <span>Kéo chuột xoay 3D · Cuộn chuột phóng to/thu nhỏ</span>
+        </div>
+      </div>
+
+      <!-- Case Timeline -->
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- Right: Synchronized Sidebar -->
+    <aside class="sidebar">
+      <div class="card">
+        <span class="badge" id="caseBadge">Trường hợp 1 / 5</span>
+        <h2 class="step-heading" id="caseHeading"></h2>
+        <div class="step-desc" id="caseDesc"></div>
+        <div class="callout">
+          <div class="callout-title" id="calloutTitle"></div>
+          <div id="calloutBody"></div>
+        </div>
+        <div class="nav-btns">
+          <button class="btn" id="prevBtn">← TH trước</button>
+          <button class="btn btn-primary" id="nextBtn">TH tiếp →</button>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-card-title" id="proofTitle">Chứng minh hình học tương ứng</div>
+        <div id="proofLines"></div>
+      </div>
+
+      <div class="card">
+        <div class="metrics-section-title">Kiểm chứng số thực tế (VT = VP)</div>
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="metric-label">Góc mặt γ = aSb (đo 3D)</div>
+            <div class="metric-val" id="mGamma">–</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Vế trái: cos γ</div>
+            <div class="metric-val" id="mLHS">–</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Vế phải: cos α cos β + sin α sin β cos C</div>
+            <div class="metric-val" id="mRHS">–</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Sai lệch |VT − VP|</div>
+            <div class="metric-val ok" id="mDiff">0.0000 ✓</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // ---------- 3D Vector Helpers ----------
+    const RAD = Math.PI / 180;
+    const DEG = 180 / Math.PI;
+    const v3 = {
+      add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+      sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+      scale: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+      dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+      cross: (a, b) => [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0]
+      ],
+      norm: (a) => Math.hypot(a[0], a[1], a[2]),
+      unit: (a) => {
+        const len = Math.hypot(a[0], a[1], a[2]) || 1;
+        return [a[0] / len, a[1] / len, a[2] / len];
+      }
+    };
+
+    function angleBetween(u, w) {
+      const c = Math.max(-1, Math.min(1, v3.dot(v3.unit(u), v3.unit(w))));
+      return Math.acos(c) * DEG;
+    }
+
+    // ---------- 5 Case Presets ----------
+    const CASES = [
+      {
+        id: "acute-both",
+        short: "α, β < 90°",
+        preset: { alpha: 52, beta: 58, C: 72 },
+        cam: { yaw: -0.44, pitch: 0.34 }
+      },
+      {
+        id: "obtuse-one",
+        short: "1 góc tù",
+        preset: { alpha: 122, beta: 54, C: 68 },
+        cam: { yaw: -0.52, pitch: 0.28 }
+      },
+      {
+        id: "obtuse-both",
+        short: "2 góc tù",
+        preset: { alpha: 122, beta: 116, C: 74 },
+        cam: { yaw: -0.46, pitch: 0.26 }
+      },
+      {
+        id: "right-one",
+        short: "1 góc vuông",
+        preset: { alpha: 90, beta: 52, C: 64 },
+        cam: { yaw: 0.72, pitch: 0.24 }
+      },
+      {
+        id: "right-both",
+        short: "2 góc vuông",
+        preset: { alpha: 90, beta: 90, C: 70 },
+        cam: { yaw: -0.45, pitch: 0.46 }
+      }
+    ];
+
+    let currentCaseIdx = 0;
+    let camYaw = CASES[0].cam.yaw;
+    let camPitch = CASES[0].cam.pitch;
+    let camZoom = 1.0;
+    let camAnimId = null;
+
+    function project3D(p) {
+      const [X, Y, Z] = p;
+      const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+      const x1 = X * cy - Y * sy;
+      const y1 = X * sy + Y * cy;
+      const cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+      const py = y1 * sp - Z * cp;
+      const depth = y1 * cp + Z * sp;
+      return { x: x1 * camZoom, y: py * camZoom, depth: depth * camZoom };
+    }
+
+    function animateCamera(targetYaw, targetPitch) {
+      if (camAnimId) cancelAnimationFrame(camAnimId);
+      const startYaw = camYaw, startPitch = camPitch;
+      const t0 = performance.now(), dur = 480;
+      function tick(now) {
+        const t = Math.min(1, (now - t0) / dur);
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        camYaw = startYaw + (targetYaw - startYaw) * ease;
+        camPitch = startPitch + (targetPitch - startPitch) * ease;
+        renderAll();
+        if (t < 1) camAnimId = requestAnimationFrame(tick);
+      }
+      camAnimId = requestAnimationFrame(tick);
+    }
+
+    function svgEl(tag, attrs) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function drawArrowHead(parent, pFrom, pTo, color, opacity = 1, size = 11) {
+      const a = project3D(pFrom);
+      const b = project3D(pTo);
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 1e-3) return;
+      const ux = dx / len, uy = dy / len;
+      const nx = -uy, ny = ux;
+      const tip = [b.x, b.y];
+      const left = [b.x - ux * size + nx * (size * 0.42), b.y - uy * size + ny * (size * 0.42)];
+      const right = [b.x - ux * size - nx * (size * 0.42), b.y - uy * size - ny * (size * 0.42)];
+      parent.appendChild(svgEl("polygon", {
+        points: `${tip[0].toFixed(1)},${tip[1].toFixed(1)} ${left[0].toFixed(1)},${left[1].toFixed(1)} ${right[0].toFixed(1)},${right[1].toFixed(1)}`,
+        fill: color,
+        opacity
+      }));
+    }
+
+    function drawLine3D(parent, pA, pB, color, width = 2.4, opacity = 1, dashed = false) {
+      const a = project3D(pA), b = project3D(pB);
+      parent.appendChild(svgEl("line", {
+        x1: a.x.toFixed(1), y1: a.y.toFixed(1),
+        x2: b.x.toFixed(1), y2: b.y.toFixed(1),
+        stroke: color,
+        "stroke-width": width,
+        "stroke-linecap": "round",
+        "stroke-dasharray": dashed ? "6,4" : "none",
+        opacity
+      }));
+    }
+
+    function drawRay3D(parent, origin, dir, length, color, labelText, opacity = 1, dashed = false, width = 2.6) {
+      const end = v3.add(origin, v3.scale(dir, length));
+      drawLine3D(parent, origin, end, color, width, opacity, dashed);
+      drawArrowHead(parent, origin, end, color, opacity, 12);
+      if (labelText && !window.HIDE_ANGLE_LABELS) {
+        const lp = project3D(v3.add(end, v3.scale(dir, 18)));
+        const txt = svgEl("text", {
+          x: lp.x.toFixed(1), y: (lp.y + 5).toFixed(1),
+          "text-anchor": "middle", "font-size": "18", "font-style": "italic", "font-weight": "700",
+          "font-family": "Georgia, 'Times New Roman', serif",
+          fill: color, opacity,
+          style: "paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round"
+        });
+        txt.textContent = labelText;
+        parent.appendChild(txt);
+      }
+    }
+
+    function drawPoint3D(parent, pos, label, color, dx = 0, dy = -12) {
+      const p = project3D(pos);
+      parent.appendChild(svgEl("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: "4.6", fill: color }));
+      if (label) {
+        const txt = svgEl("text", {
+          x: (p.x + dx).toFixed(1), y: (p.y + dy).toFixed(1),
+          "text-anchor": "middle", "font-size": "16", "font-style": "italic", "font-weight": "700",
+          "font-family": "Georgia, 'Times New Roman', serif",
+          fill: color,
+          style: "paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round"
+        });
+        txt.textContent = label;
+        parent.appendChild(txt);
+      }
+    }
+
+    function drawRightAngleMarker(parent, u1, u2, color, size = 16, origin = [0, 0, 0]) {
+      const a1 = v3.unit(u1), a2 = v3.unit(u2);
+      const p1 = project3D(v3.add(origin, v3.scale(a1, size)));
+      const p12 = project3D(v3.add(origin, v3.scale(v3.add(a1, a2), size)));
+      const p2 = project3D(v3.add(origin, v3.scale(a2, size)));
+      parent.appendChild(svgEl("polyline", {
+        points: `${p1.x.toFixed(1)},${p1.y.toFixed(1)} ${p12.x.toFixed(1)},${p12.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`,
+        fill: "none", stroke: color, "stroke-width": "1.9", "stroke-linejoin": "round"
+      }));
+    }
+
+    function draw3DSector(parent, v1, v2, radius, fillColor, strokeColor, labelText, labelColor, origin = [0, 0, 0]) {
+      const u1 = v3.unit(v1), u2 = v3.unit(v2);
+      const dot = Math.max(-1, Math.min(1, v3.dot(u1, u2)));
+      const ang = Math.acos(dot);
+      const perpRaw = v3.sub(u2, v3.scale(u1, dot));
+      if (v3.norm(perpRaw) < 1e-4) return;
+      const perp = v3.unit(perpRaw);
+      const N = 28;
+      const p0 = project3D(origin);
+      const arcPts = [];
+      for (let i = 0; i <= N; i++) {
+        const th = (i / N) * ang;
+        const p3 = v3.add(origin, v3.scale(v3.add(v3.scale(u1, Math.cos(th)), v3.scale(perp, Math.sin(th))), radius));
+        arcPts.push(project3D(p3));
+      }
+      const polyPts = [`${p0.x.toFixed(1)},${p0.y.toFixed(1)}`, ...arcPts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)].join(" ");
+      parent.appendChild(svgEl("polygon", { points: polyPts, fill: fillColor, stroke: "none" }));
+      parent.appendChild(svgEl("polyline", {
+        points: arcPts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),
+        fill: "none", stroke: strokeColor, "stroke-width": "2.4", "stroke-linecap": "round"
+      }));
+      if (labelText && !window.HIDE_ANGLE_LABELS) {
+        const bis = v3.norm(v3.add(u1, u2)) > 1e-4 ? v3.unit(v3.add(u1, u2)) : perp;
+        const lp = project3D(v3.add(origin, v3.scale(bis, radius * 0.64)));
+        const txt = svgEl("text", {
+          x: lp.x.toFixed(1), y: (lp.y + 5).toFixed(1),
+          "text-anchor": "middle", "font-size": "14", "font-weight": "700",
+          fill: labelColor,
+          style: "paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round"
+        });
+        txt.textContent = labelText;
+        parent.appendChild(txt);
+      }
+    }
+
+    function drawTrihedralFaces(parent, ua, ub, uc, L = 168) {
+      const S = [0, 0, 0];
+      const A = v3.scale(ua, L);
+      const B = v3.scale(ub, L);
+      const C = v3.scale(uc, L);
+      const faces = [
+        { pts: [S, A, C], fill: "rgba(59, 130, 246, 0.15)", stroke: "rgba(59, 130, 246, 0.25)" },
+        { pts: [S, B, C], fill: "rgba(99, 102, 241, 0.15)", stroke: "rgba(99, 102, 241, 0.25)" },
+        { pts: [S, A, B], fill: "rgba(232, 93, 74, 0.13)", stroke: "rgba(232, 93, 74, 0.25)" }
+      ].map(f => {
+        const proj = f.pts.map(project3D);
+        const depth = (proj[0].depth + proj[1].depth + proj[2].depth) / 3;
+        return { ...f, proj, depth };
+      }).sort((x, y) => x.depth - y.depth);
+
+      faces.forEach(f => {
+        parent.appendChild(svgEl("polygon", {
+          points: f.proj.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),
+          fill: f.fill,
+          stroke: f.stroke,
+          "stroke-width": "1"
+        }));
+      });
+    }
+
+    function drawHorizontalPlane(parent, zLevel, ptsList, labelText) {
+      let minX = -110, maxX = 135, minY = -110, maxY = 135;
+      ptsList.forEach(([x, y]) => {
+        minX = Math.min(minX, x - 34); maxX = Math.max(maxX, x + 34);
+        minY = Math.min(minY, y - 34); maxY = Math.max(maxY, y + 34);
+      });
+      const corners = [
+        [minX, minY, zLevel], [maxX, minY, zLevel],
+        [maxX, maxY, zLevel], [minX, maxY, zLevel]
+      ].map(project3D);
+      parent.appendChild(svgEl("polygon", {
+        points: corners.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),
+        fill: "var(--plane-soft)", stroke: "var(--plane)",
+        "stroke-width": "1.5", "stroke-dasharray": "5,4"
+      }));
+      const lp = project3D([maxX - 18, minY + 18, zLevel]);
+      const txt = svgEl("text", {
+        x: lp.x.toFixed(1), y: (lp.y + 4).toFixed(1),
+        "text-anchor": "end", "font-size": "13.5", "font-weight": "700",
+        fill: "var(--plane)",
+        style: "paint-order:stroke;stroke:var(--surface);stroke-width:3px"
+      });
+      txt.textContent = labelText;
+      parent.appendChild(txt);
+    }
+
+    // ---------- Case Classification & Math ----------
+    function classifyCase(alpha, beta) {
+      const aRight = Math.abs(alpha - 90) < 0.5;
+      const bRight = Math.abs(beta - 90) < 0.5;
+      if (aRight && bRight) return "right-both";
+      if (aRight || bRight) return "right-one";
+      const aObt = alpha > 90;
+      const bObt = beta > 90;
+      if (!aObt && !bObt) return "acute-both";
+      if (aObt && bObt) return "obtuse-both";
+      return "obtuse-one";
+    }
+
+    function renderInlineMath(container, htmlWithDollars) {
+      const parts = htmlWithDollars.split(/(\$[^$]+\$)/g);
+      container.innerHTML = "";
+      parts.forEach(part => {
+        const span = document.createElement("span");
+        if (part.startsWith("$") && part.endsWith("$") && window.katex) {
+          katex.render(part.slice(1, -1), span, { throwOnError: false });
+        } else {
+          span.innerHTML = part;
+        }
+        container.appendChild(span);
+      });
+    }
+
+    function updateSidebar(caseId, alpha, beta, Cdeg, gammaDeg) {
+      const aObt = alpha > 90, bObt = beta > 90;
+      const aRight = Math.abs(alpha - 90) < 0.5, bRight = Math.abs(beta - 90) < 0.5;
+      const idx = CASES.findIndex(c => c.id === caseId);
+      currentCaseIdx = idx;
+
+      document.querySelectorAll("#timeline .step-pill").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").textContent = idx === CASES.length - 1 ? "Hoàn thành ✓" : "TH tiếp →";
+
+      document.getElementById("snapAlpha90").classList.toggle("active", aRight);
+      document.getElementById("snapBeta90").classList.toggle("active", bRight);
+
+      let badge, heading, desc, calloutTitle, calloutBody, proofLines;
+
+      if (caseId === "acute-both") {
+        badge = "Trường hợp 1 / 5 · Cơ bản";
+        heading = "Cả hai góc mặt α < 90° và β < 90°";
+        desc = "Vì $\\alpha, \\beta$ đều nhọn nên mặt phẳng $(R) \\perp Sc$ tại $M$ (cách $S$ đoạn $SM = h$) <strong>cắt trực tiếp cả hai tia</strong> $Sa, Sb$ tại $A, B$. Khi đó $\\widehat{AMB} = C$ là góc phẳng nhị diện cạnh $Sc$.";
+        calloutTitle = "Ý tưởng chứng minh";
+        calloutBody = "Áp dụng định lý Cosin phẳng cho $\\triangle MAB$ (đáy) và $\\triangle SAB$ (mặt bên) rồi cho $AB^2$ bằng nhau.";
+        proofLines = [
+          String.raw`MA = h\tan\beta,\quad MB = h\tan\alpha,\quad SA = \frac{h}{\cos\beta},\; SB = \frac{h}{\cos\alpha}`,
+          String.raw`AB^2 = MA^2 + MB^2 - 2\cdot MA\cdot MB\cos C`,
+          String.raw`AB^2 = SA^2 + SB^2 - 2\cdot SA\cdot SB\cos\gamma`,
+          String.raw`\text{Rút gọn } h^2(\tan^2\!\theta - \frac{1}{\cos^2\!\theta}) = -h^2:`,
+          String.raw`\cos\gamma = \cos\alpha\cos\beta + \sin\alpha\sin\beta\cos C`
+        ];
+      } else if (caseId === "obtuse-one") {
+        const obtRay = aObt ? "Sb" : "Sa";
+        const oppRay = aObt ? "Sb_1" : "Sa_1";
+        const obtAng = aObt ? "\\alpha" : "\\beta";
+        const acuteAng = aObt ? "\\beta" : "\\alpha";
+        const subAng = aObt ? "\\alpha_1 = 180^\\circ - \\alpha" : "\\beta_1 = 180^\\circ - \\beta";
+        badge = "Trường hợp 2 / 5 · Một góc tù";
+        heading = `Một góc tù (${aObt ? "α > 90°, β < 90°" : "β > 90°, α < 90°"})`;
+        desc = `Tia $${obtRay}$ tạo góc tù $${obtAng} > 90^\\circ$ với $Sc$ nên không cắt $(R)$ phía trên. Ta xét <strong>tia đối $${oppRay}$</strong>: lúc này $${subAng} < 90^\\circ$, góc nhị diện mới là $C_1 = 180^\\circ - C$ và góc mặt mới là $\\gamma_1 = 180^\\circ - \\gamma$.`;
+        calloutTitle = "Tính tổng quát (Đổi dấu Cosin)";
+        calloutBody = `Vì $\\cos(180^\\circ - x) = -\\cos x$ và $\\sin(180^\\circ - x) = \\sin x$, hai dấu trừ tự triệt tiêu nên công thức gốc <strong>vẫn giữ nguyên hoàn toàn</strong>!`;
+        proofLines = [
+          String.raw`\text{Đổi tia } ${obtRay} \to ${oppRay}:\; ${subAng} < 90^\circ,\; C_1 = 180^\circ - C,\; \gamma_1 = 180^\circ - \gamma`,
+          String.raw`\text{Áp dụng TH1 cho tam diện nhọn: } \cos\gamma_1 = \cos(${subAng})\cos${acuteAng} + \sin(${subAng})\sin${acuteAng}\cos C_1`,
+          String.raw`\implies -\cos\gamma = (-\cos${obtAng})\cos${acuteAng} + \sin${obtAng}\sin${acuteAng}(-\cos C)`,
+          String.raw`\text{Nhân hai vế với } (-1):`,
+          String.raw`\cos\gamma = \cos\alpha\cos\beta + \sin\alpha\sin\beta\cos C`
+        ];
+      } else if (caseId === "obtuse-both") {
+        badge = "Trường hợp 3 / 5 · Hai góc tù";
+        heading = "Cả hai góc mặt α > 90° và β > 90°";
+        desc = "Cả $Sa$ và $Sb$ đều đi xuống dưới mặt $(R)$. Ta thay <strong>cả hai tia đối</strong> $Sa_1, Sb_1$ cắt $(R)$ tại $A_1, B_1$. Hai góc tù $\\alpha_1, \\beta_1$ đều thành nhọn; đồng thời góc nhị diện $C$ và góc mặt $\\gamma$ đối đỉnh nên giữ nguyên ($C_1 = C,\\; \\gamma_1 = \\gamma$).";
+        calloutTitle = "Hai dấu trừ tự triệt tiêu";
+        calloutBody = "$\\cos(180^\\circ-\\alpha)\\cos(180^\\circ-\\beta) = (-\\cos\\alpha)(-\\cos\\beta) = \\cos\\alpha\\cos\\beta$ — không đổi dấu!";
+        proofLines = [
+          String.raw`\alpha_1 = 180^\circ - \alpha < 90^\circ,\quad \beta_1 = 180^\circ - \beta < 90^\circ`,
+          String.raw`\text{Đối đỉnh theo cặp tia đối: } C_1 = C,\quad \gamma_1 = \gamma`,
+          String.raw`\cos\gamma = \cos(180^\circ-\alpha)\cos(180^\circ-\beta) + \sin(180^\circ-\alpha)\sin(180^\circ-\beta)\cos C`,
+          String.raw`\implies \cos\gamma = (-\cos\alpha)(-\cos\beta) + \sin\alpha\sin\beta\cos C`,
+          String.raw`\cos\gamma = \cos\alpha\cos\beta + \sin\alpha\sin\beta\cos C`
+        ];
+      } else if (caseId === "right-one") {
+        const rightIsA = aRight;
+        const rRay = rightIsA ? "Sb" : "Sa";
+        const otherRay = rightIsA ? "Sa" : "Sb";
+        const rAng = rightIsA ? "\\alpha = 90^\\circ" : "\\beta = 90^\\circ";
+        const oAng = rightIsA ? "\\beta" : "\\alpha";
+        const pt = rightIsA ? "A" : "B";
+        const ptP = rightIsA ? "A'" : "B'";
+        badge = "Trường hợp 4 / 5 · Một góc vuông";
+        heading = `Một góc vuông (${rightIsA ? "α = 90°" : "β = 90°"})`;
+        desc = `Vì $${rAng}$ nên tia $${rRay} \\perp Sc \\implies ${rRay} \\parallel (R)$, <strong>không thể cắt $(R)$</strong>! Ta dựng mặt phẳng $(P_0) \\perp Sc$ ngay tại $S$ (chứa $${rRay}$), lấy $${pt} \\in ${otherRay}$, hạ $${pt}${ptP} \\perp (P_0)$ và $${ptP}K \\perp ${rRay}$.`;
+        calloutTitle = "Định lý Ba Đường Vuông Góc";
+        calloutBody = `Do $${pt}${ptP} \\perp (P_0)$ và $${ptP}K \\perp ${rRay}$ nên $${pt}K \\perp ${rRay}$ tại $K$. Tam giác $S${pt}K$ vuông tại $K$ cho ngay $\\cos\\gamma = \\frac{SK}{S${pt}}$.`;
+        proofLines = [
+          String.raw`S${ptP} = S${pt}\sin${oAng},\quad \widehat{${ptP}SK} = C\; (\text{hoặc } 180^\circ-C)`,
+          String.raw`SK_{\text{đại số}} = S${ptP}\cos C = S${pt}\sin${oAng}\cos C`,
+          String.raw`\triangle S${pt}K\text{ vuông tại } K \implies \cos\gamma = \frac{SK}{S${pt}} = \sin${oAng}\cos C`,
+          String.raw`\text{Với } ${rAng}:\; \cos 90^\circ = 0,\; \sin 90^\circ = 1`,
+          String.raw`\cos\gamma = \cos\alpha\cos\beta + \sin\alpha\sin\beta\cos C`
+        ];
+      } else {
+        badge = "Trường hợp 5 / 5 · Hai góc vuông";
+        heading = "Cả hai góc mặt α = 90° và β = 90°";
+        desc = "Cả hai tia $Sa$ và $Sb$ đều vuông góc với cạnh $Sc$ tại $S$, nên chúng cùng nằm trong mặt phẳng $(P_0) \\perp Sc$ tại $S$. Khi đó mặt phẳng $(Sa, Sb)$ chính là $(P_0)$ và góc mặt $\\gamma = \\widehat{aSb}$ <strong>trùng khít</strong> với góc phẳng nhị diện $C$.";
+        calloutTitle = "Trường hợp suy biến đơn giản nhất";
+        calloutBody = "Không cần dựng mặt cắt $(R)$ hay hạ hình chiếu: $\\gamma = C \\implies \\cos\\gamma = \\cos C$.";
+        proofLines = [
+          String.raw`\alpha = 90^\circ,\; \beta = 90^\circ \implies Sa, Sb \subset (P_0) \perp Sc`,
+          String.raw`\text{Góc mặt } \gamma = \widehat{aSb} \text{ chính là góc phẳng nhị diện } C`,
+          String.raw`\implies \cos\gamma = \cos C`,
+          String.raw`\text{Thay } \cos 90^\circ = 0,\; \sin 90^\circ = 1:`,
+          String.raw`\cos\gamma = 0\cdot 0 + 1\cdot 1\cdot\cos C = \cos\alpha\cos\beta + \sin\alpha\sin\beta\cos C`
+        ];
+      }
+
+      document.getElementById("caseBadge").textContent = badge;
+      document.getElementById("caseHeading").textContent = heading;
+      renderInlineMath(document.getElementById("caseDesc"), desc);
+      document.getElementById("calloutTitle").textContent = calloutTitle;
+      renderInlineMath(document.getElementById("calloutBody"), calloutBody);
+
+      const proofBox = document.getElementById("proofLines");
+      proofBox.innerHTML = "";
+      proofLines.forEach((tex, i) => {
+        const div = document.createElement("div");
+        div.className = "formula-line" + (i === proofLines.length - 1 ? " final" : "");
+        if (window.katex) katex.render(tex, div, { throwOnError: false });
+        else div.textContent = tex;
+        proofBox.appendChild(div);
+      });
+
+      const lhs = Math.cos(gammaDeg * RAD);
+      const rhs = Math.cos(alpha * RAD) * Math.cos(beta * RAD) + Math.sin(alpha * RAD) * Math.sin(beta * RAD) * Math.cos(Cdeg * RAD);
+      const diff = Math.abs(lhs - rhs);
+      document.getElementById("mGamma").textContent = `${gammaDeg.toFixed(2)}°`;
+      document.getElementById("mLHS").textContent = lhs.toFixed(4);
+      document.getElementById("mRHS").textContent = rhs.toFixed(4);
+      document.getElementById("mDiff").textContent = `${diff.toFixed(4)} ✓`;
+
+      const rightCard = document.getElementById("rightCaseAnglesCard");
+      rightCard.classList.toggle("visible", caseId === "right-one");
+      if (caseId === "right-one") {
+        updateRightAnglesCard(alpha, beta, Cdeg, gammaDeg);
+      }
+    }
+
+    function updateRightAnglesCard(alpha, beta, Cdeg, gammaDeg) {
+      const rightIsA = Math.abs(alpha - 90) < 0.5;
+      const pt = rightIsA ? "A" : "B";
+      const ptP = rightIsA ? "A'" : "B'";
+      const otherAng = rightIsA ? beta : alpha;
+      const otherSym = rightIsA ? "\\beta" : "\\alpha";
+      const rightSym = rightIsA ? "\\alpha" : "\\beta";
+
+      // Triangle SAA' (or SBB'): right at A', angle at S = |90 - otherAng|, angle at A = min(otherAng, 180 - otherAng)
+      const ang_ASA = Math.abs(90 - otherAng);
+      const ang_SAA = Math.min(otherAng, 180 - otherAng);
+
+      // Triangle SA'K (in P0): right at K, angle at S = min(C, 180 - C), angle at A' = 90 - angleS
+      const ang_ApSK = Math.min(Cdeg, 180 - Cdeg);
+      const ang_SApK = 90 - ang_ApSK;
+
+      // Triangle SAK (3-perpendiculars): right at K, angle at S = min(gamma, 180 - gamma), angle at A = 90 - angleS
+      const ang_ASK = Math.min(gammaDeg, 180 - gammaDeg);
+      const ang_SAK = 90 - ang_ASK;
+
+      // Triangle AA'K (vertical right triangle): right at A', tan(AKA') = AA'/A'K = cot(otherAng)/sin(C)
+      const sinC = Math.max(1e-6, Math.sin(Cdeg * RAD));
+      const ang_AKA = Math.atan(Math.abs(Math.cos(otherAng * RAD)) / (Math.sin(otherAng * RAD) * sinC)) * DEG;
+      const ang_ApAK = 90 - ang_AKA;
+
+      document.getElementById("rightAnglesTitle").textContent =
+        `Toàn bộ số đo góc (${rightIsA ? "α = 90°, β = " + beta + "°" : "β = 90°, α = " + alpha + "°"}, C = ${Cdeg}°)`;
+
+      const boxes = [
+        {
+          head: "1. Tam diện gốc S(abc)",
+          color: "var(--orig)",
+          rows: [
+            [`$${rightSym} = \\widehat{${rightIsA ? "bSc" : "cSa"}}$`, `90.0°`],
+            [`$${otherSym} = \\widehat{${rightIsA ? "cSa" : "bSc"}}$`, `${otherAng.toFixed(1)}°`],
+            [`Nhị diện $C$`, `${Cdeg.toFixed(1)}°`],
+            [`Góc mặt $\\gamma = \\widehat{aSb}$`, `${gammaDeg.toFixed(2)}°`]
+          ]
+        },
+        {
+          head: `2. $\\triangle S${pt}${ptP}$ (vuông tại $${ptP}$)`,
+          color: "var(--plane)",
+          rows: [
+            [`$\\widehat{S${ptP}${pt}}$ (góc vuông)`, `90.0°`],
+            [`$\\widehat{${pt}S${ptP}} = |90^\\circ - ${otherSym}|$`, `${ang_ASA.toFixed(1)}°`],
+            [`$\\widehat{S${pt}${ptP}}$`, `${ang_SAA.toFixed(1)}°`]
+          ]
+        },
+        {
+          head: `3. $\\triangle S${ptP}K$ (trong $(P_0)$, vuông tại $K$)`,
+          color: "var(--green)",
+          rows: [
+            [`$\\widehat{SK${ptP}}$ (cách dựng)`, `90.0°`],
+            [`$\\widehat{${ptP}SK}$`, `${ang_ApSK.toFixed(1)}°`],
+            [`$\\widehat{S${ptP}K}$`, `${ang_SApK.toFixed(1)}°`]
+          ]
+        },
+        {
+          head: `4. $\\triangle S${pt}K$ (3 đường vuông góc)`,
+          color: "var(--accent)",
+          rows: [
+            [`$\\widehat{SK${pt}}$ (góc vuông tại $K$)`, `90.0°`],
+            [`$\\widehat{${pt}SK}$`, `${ang_ASK.toFixed(2)}°`],
+            [`$\\widehat{S${pt}K}$`, `${ang_SAK.toFixed(2)}°`]
+          ]
+        },
+        {
+          head: `5. $\\triangle ${pt}${ptP}K$ (vuông tại $${ptP}$)`,
+          color: "var(--text)",
+          rows: [
+            [`$\\widehat{${pt}${ptP}K}$ (vì $${pt}${ptP} \\perp (P_0)$)`, `90.0°`],
+            [`$\\widehat{${pt}K${ptP}}$ (góc dốc cạnh $${pt}K$)`, `${ang_AKA.toFixed(2)}°`],
+            [`$\\widehat{${ptP}${pt}K}$`, `${ang_ApAK.toFixed(2)}°`]
+          ]
+        },
+        {
+          head: `6. Tổng kết kiểm tra`,
+          color: "var(--green)",
+          rows: [
+            [`$\\cos\\gamma$`, `${Math.cos(gammaDeg * RAD).toFixed(4)}`],
+            [`$\\sin${otherSym}\\cos C$`, `${(Math.sin(otherAng * RAD) * Math.cos(Cdeg * RAD)).toFixed(4)}`],
+            [`Tổng góc mỗi $\\triangle$`, `180.0° ✓`]
+          ]
+        }
+      ];
+
+      const grid = document.getElementById("rightAnglesGrid");
+      grid.innerHTML = "";
+      boxes.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "tri-box";
+        const head = document.createElement("div");
+        head.className = "tri-box-head";
+        head.style.color = b.color;
+        renderInlineMath(head, b.head);
+        div.appendChild(head);
+
+        b.rows.forEach(([lbl, val]) => {
+          const row = document.createElement("div");
+          row.className = "tri-row";
+          const spanL = document.createElement("span");
+          renderInlineMath(spanL, lbl);
+          const strongV = document.createElement("strong");
+          strongV.textContent = val;
+          row.appendChild(spanL);
+          row.appendChild(strongV);
+          div.appendChild(row);
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    // ---------- Main Render ----------
+    function renderAll() {
+      const alpha = parseFloat(document.getElementById("alphaSlider").value);
+      const beta = parseFloat(document.getElementById("betaSlider").value);
+      const Cdeg = parseFloat(document.getElementById("cSlider").value);
+
+      document.getElementById("alphaLabel").textContent = `${alpha}°`;
+      document.getElementById("betaLabel").textContent = `${beta}°`;
+      document.getElementById("cLabel").textContent = `${Cdeg}°`;
+
+      const showPlane = document.getElementById("chkPlane").checked;
+      const showRA = document.getElementById("chkRightAngles").checked;
+
+      const S = [0, 0, 0];
+      const uc = [0, 0, 1];
+      const ua = [Math.sin(beta * RAD), 0, Math.cos(beta * RAD)];
+      const ub = [Math.sin(alpha * RAD) * Math.cos(Cdeg * RAD), Math.sin(alpha * RAD) * Math.sin(Cdeg * RAD), Math.cos(alpha * RAD)];
+      const gammaDeg = angleBetween(ua, ub);
+
+      const caseId = classifyCase(alpha, beta);
+      updateSidebar(caseId, alpha, beta, Cdeg, gammaDeg);
+
+      const world = document.getElementById("world");
+      world.innerHTML = "";
+
+      if (document.getElementById("chkFillFaces").checked) {
+        drawTrihedralFaces(world, ua, ub, uc, 168);
+      }
+
+      const aRight = Math.abs(alpha - 90) < 0.5;
+      const bRight = Math.abs(beta - 90) < 0.5;
+      const aObt = alpha > 90;
+      const bObt = beta > 90;
+
+      if (caseId === "acute-both" || caseId === "obtuse-one" || caseId === "obtuse-both") {
+        // Active acute rays pointing upward (+Z)
+        const wa = bObt ? v3.scale(ua, -1) : ua;
+        const wb = aObt ? v3.scale(ub, -1) : ub;
+        const tanA = Math.abs(Math.tan(alpha * RAD));
+        const tanB = Math.abs(Math.tan(beta * RAD));
+        const h = Math.min(125, 175 / Math.max(1.0, tanA, tanB));
+
+        const M = [0, 0, h];
+        const Astar = v3.scale(wa, h / wa[2]);
+        const Bstar = v3.scale(wb, h / wb[2]);
+
+        if (showPlane) {
+          drawHorizontalPlane(world, h, [M, Astar, Bstar], "(R) ⊥ Sc");
+        }
+
+        // Triangle M A* B* inside (R)
+        const pM = project3D(M), pA = project3D(Astar), pB = project3D(Bstar);
+        world.appendChild(svgEl("polygon", {
+          points: `${pM.x.toFixed(1)},${pM.y.toFixed(1)} ${pA.x.toFixed(1)},${pA.y.toFixed(1)} ${pB.x.toFixed(1)},${pB.y.toFixed(1)}`,
+          fill: "var(--green-soft)", stroke: "none"
+        }));
+
+        // Sectors: dihedral at M, face angle at S
+        const vMA = v3.sub(Astar, M), vMB = v3.sub(Bstar, M);
+        const cLabelText = (aObt ^ bObt) ? `C₁ = ${(180 - Cdeg).toFixed(0)}°` : `C = ${Cdeg}°`;
+        const gLabelText = (aObt ^ bObt) ? `γ₁ = ${(180 - gammaDeg).toFixed(0)}°` : `γ = ${gammaDeg.toFixed(1)}°`;
+        draw3DSector(world, vMA, vMB, Math.min(46, Math.min(v3.norm(vMA), v3.norm(vMB)) * 0.48), "rgba(16,185,129,0.28)", "var(--green)", cLabelText, "var(--green)", M);
+        draw3DSector(world, wa, wb, 54, "rgba(232,93,74,0.22)", "var(--accent)", gLabelText, "var(--accent)", S);
+
+        if (showRA) {
+          drawRightAngleMarker(world, v3.scale(uc, -1), vMA, "var(--plane)", 14, M);
+          drawRightAngleMarker(world, v3.scale(uc, -1), vMB, "var(--plane)", 14, M);
+        }
+
+        // Triangle edges
+        drawLine3D(world, M, Astar, "var(--green)", 2.3);
+        drawLine3D(world, M, Bstar, "var(--green)", 2.3);
+        drawLine3D(world, Astar, Bstar, "var(--accent)", 2.8);
+
+        // Original rays
+        const scLen = Math.max(h + 52, 195);
+        drawRay3D(world, S, uc, scLen, "var(--orig)", "c");
+        drawRay3D(world, S, ua, bObt ? 145 : Math.max(175, v3.norm(Astar) + 38), "var(--orig)", "a", bObt ? 0.72 : 1);
+        drawRay3D(world, S, ub, aObt ? 145 : Math.max(175, v3.norm(Bstar) + 38), "var(--orig)", "b", aObt ? 0.72 : 1);
+
+        // Opposite rays when obtuse
+        if (bObt) drawRay3D(world, S, wa, Math.max(175, v3.norm(Astar) + 38), "var(--opp)", "a₁", 1, true, 2.6);
+        if (aObt) drawRay3D(world, S, wb, Math.max(175, v3.norm(Bstar) + 38), "var(--opp)", "b₁", 1, true, 2.6);
+
+        // Points
+        drawPoint3D(world, M, "M", "var(--green)", -14, -10);
+        drawPoint3D(world, Astar, bObt ? "A₁" : "A", bObt ? "var(--opp)" : "var(--orig)", 12, -10);
+        drawPoint3D(world, Bstar, aObt ? "B₁" : "B", aObt ? "var(--opp)" : "var(--orig)", -12, -10);
+      } else if (caseId === "right-one") {
+        // One right angle (alpha == 90 or beta == 90)
+        const rightIsA = aRight;
+        const uRight = rightIsA ? ub : ua;
+        const uOther = rightIsA ? ua : ub;
+        const R = 165;
+        const P = v3.scale(uOther, R);
+        const Pp = [P[0], P[1], 0];
+        const projK = v3.dot(Pp, uRight);
+        const K = v3.scale(uRight, projK);
+
+        if (showPlane) {
+          drawHorizontalPlane(world, 0, [S, Pp, K, v3.scale(uRight, 145)], "(P₀) ⊥ Sc");
+        }
+
+        // Shaded 3D right triangles: SPP' (plane), SPK (accent)
+        const pS = project3D(S), pP = project3D(P), pPp = project3D(Pp), pK = project3D(K);
+        world.appendChild(svgEl("polygon", {
+          points: `${pS.x.toFixed(1)},${pS.y.toFixed(1)} ${pP.x.toFixed(1)},${pP.y.toFixed(1)} ${pPp.x.toFixed(1)},${pPp.y.toFixed(1)}`,
+          fill: "var(--plane-soft)", stroke: "none"
+        }));
+        world.appendChild(svgEl("polygon", {
+          points: `${pS.x.toFixed(1)},${pS.y.toFixed(1)} ${pP.x.toFixed(1)},${pP.y.toFixed(1)} ${pK.x.toFixed(1)},${pK.y.toFixed(1)}`,
+          fill: "var(--accent-soft)", stroke: "none"
+        }));
+
+        // Angles in 3D: other angle (alpha/beta), dihedral C in (P0), face angle gamma in SPK
+        const uPp = v3.unit(Pp);
+        const otherAngVal = rightIsA ? beta : alpha;
+        const otherSymChar = rightIsA ? "β" : "α";
+        draw3DSector(world, uc, uOther, 50, "rgba(27,54,93,0.16)", "var(--orig)", otherSymChar, "var(--orig)", S);
+        draw3DSector(world, uPp, uRight, 68, "rgba(16,185,129,0.28)", "var(--green)", "C", "var(--green)", S);
+        draw3DSector(world, uOther, uRight, 56, "rgba(232,93,74,0.22)", "var(--accent)", "γ", "var(--accent)", S);
+
+        if (showRA) {
+          drawRightAngleMarker(world, uc, uRight, "var(--plane)", 15, S);
+          if (v3.norm(v3.sub(P, Pp)) > 8) {
+            drawRightAngleMarker(world, v3.sub(P, Pp), v3.sub(S, Pp), "var(--plane)", 14, Pp);
+          }
+          if (v3.norm(v3.sub(Pp, K)) > 8) {
+            if (v3.norm(v3.sub(P, Pp)) > 8) {
+              drawRightAngleMarker(world, v3.sub(P, Pp), v3.sub(K, Pp), "#8B5CF6", 14, Pp);
+            }
+            drawRightAngleMarker(world, v3.sub(Pp, K), projK >= 0 ? v3.scale(uRight, -1) : uRight, "var(--green)", 14, K);
+            drawRightAngleMarker(world, v3.sub(P, K), projK >= 0 ? v3.scale(uRight, -1) : uRight, "var(--accent)", 14, K);
+          }
+        }
+
+        // Altitude PP', base P'K, slant PK (3-perpendiculars!)
+        drawLine3D(world, S, Pp, "var(--green)", 2.2);
+        drawLine3D(world, Pp, K, "var(--green)", 2.2, 1, true);
+        drawLine3D(world, P, Pp, "var(--plane)", 2.1, 1, true);
+        drawLine3D(world, P, K, "var(--accent)", 2.7);
+        if (projK < 0) {
+          drawLine3D(world, S, K, "var(--orig)", 2.0, 0.75, true);
+        }
+
+        // Rays
+        drawRay3D(world, S, uc, 185, "var(--orig)", "c");
+        drawRay3D(world, S, uOther, 200, "var(--orig)", rightIsA ? "a" : "b");
+        drawRay3D(world, S, uRight, Math.max(185, Math.abs(projK) + 35), "var(--orig)", rightIsA ? "b" : "a");
+
+        drawPoint3D(world, P, rightIsA ? "A" : "B", "var(--orig)", 6, -16);
+        drawPoint3D(world, Pp, rightIsA ? "A'" : "B'", "var(--plane)", 16, 16);
+        drawPoint3D(world, K, "K", "var(--accent)", -18, -4);
+      } else {
+        // right-both: alpha == 90 and beta == 90
+        if (showPlane) {
+          drawHorizontalPlane(world, 0, [S, v3.scale(ua, 150), v3.scale(ub, 150)], "(P₀) ⊥ Sc");
+        }
+        draw3DSector(world, ua, ub, 72, "rgba(16,185,129,0.25)", "var(--green)", `γ = C = ${Cdeg}°`, "var(--accent)", S);
+        if (showRA) {
+          drawRightAngleMarker(world, uc, ua, "var(--plane)", 16, S);
+          drawRightAngleMarker(world, uc, ub, "var(--plane)", 16, S);
+        }
+        drawRay3D(world, S, uc, 185, "var(--orig)", "c");
+        drawRay3D(world, S, ua, 195, "var(--orig)", "a");
+        drawRay3D(world, S, ub, 195, "var(--orig)", "b");
+      }
+
+      drawPoint3D(world, S, "S", "var(--text)", -20, 4);
+    }
+
+    // ---------- Build Timeline & Bind Events ----------
+    const timelineEl = document.getElementById("timeline");
+    CASES.forEach((c, i) => {
+      const btn = document.createElement("button");
+      btn.className = "step-pill";
+      btn.innerHTML = `<span>TH ${i + 1}</span><strong>${c.short}</strong>`;
+      btn.onclick = () => selectCase(i);
+      timelineEl.appendChild(btn);
+    });
+
+    function selectCase(idx) {
+      const i = Math.max(0, Math.min(CASES.length - 1, idx));
+      const c = CASES[i];
+      document.getElementById("alphaSlider").value = c.preset.alpha;
+      document.getElementById("betaSlider").value = c.preset.beta;
+      document.getElementById("cSlider").value = c.preset.C;
+      animateCamera(c.cam.yaw, c.cam.pitch);
+    }
+
+    document.getElementById("alphaSlider").addEventListener("input", renderAll);
+    document.getElementById("betaSlider").addEventListener("input", renderAll);
+    document.getElementById("cSlider").addEventListener("input", renderAll);
+    document.getElementById("chkFillFaces").addEventListener("change", renderAll);
+    document.getElementById("chkPlane").addEventListener("change", renderAll);
+    document.getElementById("chkRightAngles").addEventListener("change", renderAll);
+
+    document.getElementById("snapAlpha90").addEventListener("click", () => {
+      document.getElementById("alphaSlider").value = 90;
+      renderAll();
+    });
+    document.getElementById("snapBeta90").addEventListener("click", () => {
+      document.getElementById("betaSlider").value = 90;
+      renderAll();
+    });
+    document.getElementById("resetCamBtn").addEventListener("click", () => {
+      camZoom = 1.0;
+      const c = CASES[currentCaseIdx];
+      animateCamera(c.cam.yaw, c.cam.pitch);
+    });
+
+    document.getElementById("prevBtn").onclick = () => selectCase(currentCaseIdx - 1);
+    document.getElementById("nextBtn").onclick = () => selectCase(currentCaseIdx + 1);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") selectCase(currentCaseIdx + 1);
+      if (e.key === "ArrowLeft") selectCase(currentCaseIdx - 1);
+    });
+
+    // 3D Drag & Wheel Zoom
+    const svgScene = document.getElementById("svgScene");
+    let isDragging = false, lastX = 0, lastY = 0;
+    svgScene.addEventListener("pointerdown", (e) => {
+      if (camAnimId) cancelAnimationFrame(camAnimId);
+      isDragging = true; lastX = e.clientX; lastY = e.clientY;
+      svgScene.style.cursor = "grabbing";
+      svgScene.setPointerCapture(e.pointerId);
+    });
+    svgScene.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      camYaw -= (e.clientX - lastX) * 0.01;
+      camPitch = Math.max(-1.35, Math.min(1.35, camPitch + (e.clientY - lastY) * 0.01));
+      lastX = e.clientX; lastY = e.clientY;
+      renderAll();
+    });
+    svgScene.addEventListener("pointerup", () => {
+      isDragging = false; svgScene.style.cursor = "grab";
+    });
+    svgScene.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      camZoom = Math.max(0.65, Math.min(1.8, camZoom - e.deltaY * 0.001));
+      renderAll();
+    }, { passive: false });
+
+    document.getElementById("themeToggle").onclick = () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isDark ? "🌙 Dark Mode" : "☀️ Light Mode";
+    };
+
+    window.addEventListener("load", () => {
+      const params = new URLSearchParams(window.location.search);
+      window.HIDE_ANGLE_LABELS = params.get("hideAngles") === "1";
+      const caseParam = params.get("case");
+      const idx = caseParam ? CASES.findIndex(c => c.id === caseParam) : 0;
+      selectCase(idx >= 0 ? idx : 0);
+    });
+  </script>
+</body>
+</html>

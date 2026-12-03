@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathLab Hub · Chương III: Hình Đa Diện &amp; Hình Lồi</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EFEA;
+      --text: #1A1918;
+      --text-muted: #6B6661;
+      --border: #E6E0D8;
+      --accent: #E85D4A;
+      --accent-soft: rgba(232, 93, 74, 0.13);
+      --orig: #1B365D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 54px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); transform: rotate(45deg); }
+    .btn-icon {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px 12px;
+      transition: width 0.2s, padding 0.2s;
+    }
+    .sidebar.collapsed {
+      width: 0;
+      padding: 14px 0;
+      border-right: none;
+      overflow: hidden;
+    }
+
+    .group { margin-bottom: 16px; }
+    .group-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--orig);
+      padding: 4px 10px 6px;
+    }
+    .nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 3px;
+      transition: 0.14s;
+    }
+    .nav-item small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .nav-item:hover { background: var(--surface-muted); }
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .nav-item.active small { color: var(--accent); opacity: 0.85; }
+
+    .viewer-wrap {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+    }
+    iframe#viewer {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-left">
+      <button class="btn-icon" id="toggleMenuBtn">☰ Mục lục</button>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Chương III · Hình Đa Diện &amp; Hình Lồi (ppx 4)</span>
+      </div>
+    </div>
+    <a class="btn-icon" id="openDirectLink" href="goc-nhi-dien-vs-2-mp.html" target="_blank">Mở toàn màn hình ↗</a>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <div class="group">
+        <div class="group-title">1.1.1. Góc nhị diện, tam diện, đa diện</div>
+        <button class="nav-item active" data-src="goc-nhi-dien-vs-2-mp.html">
+          Nhị diện vs 2 Mặt phẳng
+          <small>Slide 7 &amp; 43 · Phân biệt góc tù / nhọn</small>
+        </button>
+        <button class="nav-item" data-src="goc-tam-dien-co-ban.html">
+          Góc tam diện S(abc) &amp; Ký hiệu
+          <small>Slide 8 · Đỉnh, cạnh, α β γ &amp; A B C</small>
+        </button>
+        <button class="nav-item" data-src="tam-dien-doi-cuc.html">
+          Góc tam diện đối cực S(a'b'c')
+          <small>Slide 9 · Trượt ghép kề bù 180°</small>
+        </button>
+      </div>
+
+      <div class="group">
+        <div class="group-title">1.1.3. Tập lồi, Bao lồi &amp; Cực trị</div>
+        <button class="nav-item" data-src="tom-tat-truc-quan-p1.html?tab=2">
+          Hình lồi vs Hình không lồi
+          <small>Slide 19 · Kéo 2 điểm A, B</small>
+        </button>
+        <button class="nav-item" data-src="tom-tat-truc-quan-p1.html?tab=3">
+          Giao của các hình lồi
+          <small>Slide 20 · H = H₁ ∩ H₂</small>
+        </button>
+        <button class="nav-item" data-src="tom-tat-truc-quan-p1.html?tab=4">
+          Bao lồi conv(X)
+          <small>Slide 21 · Dây chun căng quanh X</small>
+        </button>
+        <button class="nav-item" data-src="tom-tat-truc-quan-p1.html?tab=5">
+          Nguyên lí điểm cực biên
+          <small>Slide 22 · Khoảng cách max tại đỉnh</small>
+        </button>
+      </div>
+
+      <div class="group">
+        <div class="group-title">1.2. Chứng minh &amp; Mở rộng</div>
+        <button class="nav-item" data-src="dinh-ly-cosin-1.html">
+          Định lý Cosin thứ nhất (5 TH)
+          <small>Slide 25–27 · Nhọn, tù, 1 &amp; 2 vuông</small>
+        </button>
+      </div>
+    </aside>
+
+    <main class="viewer-wrap">
+      <iframe id="viewer" src="goc-nhi-dien-vs-2-mp.html"></iframe>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const viewer = document.getElementById("viewer");
+    const directLink = document.getElementById("openDirectLink");
+
+    document.getElementById("toggleMenuBtn").onclick = () => {
+      sidebar.classList.toggle("collapsed");
+    };
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const src = btn.dataset.src;
+        viewer.src = src;
+        directLink.href = src;
+      });
+    });
+  </script>
+</body>
+</html>
