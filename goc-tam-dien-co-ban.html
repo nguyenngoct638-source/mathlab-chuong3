@@ -125,7 +125,7 @@
     }
     .pair-strip {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+      margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border);
     }
     .legend-bar {
       display: flex; justify-content: space-between; align-items: center;
@@ -197,9 +197,32 @@
       .formula-card { padding: 12px 14px; font-size: 13.5px; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     }
+
+    /* Touch Ergonomics & Embedded Hub Cleanup */
+    button, .btn-icon, .nav-link, .pair-toggle { -webkit-tap-highlight-color: transparent; }
+    button:active, .btn-icon:active, .pair-toggle:active { transform: scale(0.97); }
+    body.in-hub .topbar { min-height: 44px; padding: 6px 14px; }
+    body.in-hub .topbar .nav-link, body.in-hub .topbar span[style*="text-muted"] { display: none; }
+    body.in-hub .topbar-actions { width: auto; }
+    @media (pointer: coarse), (max-width: 1024px) {
+      .slider-wrap input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
+      .slider-wrap input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+      .pair-toggle input { width: 18px; height: 18px; }
+    }
+    @media (max-width: 1024px) {
+      .btn-icon, .nav-link, .pill-btn, .pair-toggle { min-height: 40px; padding: 8px 13px; }
+    }
+    @media (max-width: 640px) {
+      .pair-strip { gap: 8px; }
+      .pair-strip > span { width: 100%; }
+      .pair-toggle { flex: 1 1 100%; min-height: 42px; padding: 8px 14px; }
+      .pill-btn { flex: 1 1 calc(50% - 4px); min-height: 42px; text-align: center; }
+      #resetCamBtn { width: 100%; justify-content: center; min-height: 40px; }
+    }
   </style>
 </head>
 <body>
+  <script>if (window.self !== window.top) document.body.classList.add('in-hub');</script>
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot"></span>
@@ -234,10 +257,6 @@
           </div>
         </div>
 
-        <svg class="scene" viewBox="0 0 860 540" id="svgScene">
-          <g id="world" transform="translate(430, 128)"></g>
-        </svg>
-
         <!-- Toggle corresponding opposite angle pairs -->
         <div class="pair-strip" id="pairToggles">
           <span style="font-size:13px;font-weight:700;color:var(--text-muted)">Bật / Tắt cặp góc tương ứng:</span>
@@ -256,6 +275,10 @@
           <button class="pill-btn" id="btnAllOn">Bật tất cả</button>
           <button class="pill-btn" id="btnAllOff">Tắt hết</button>
         </div>
+
+        <svg class="scene" viewBox="0 0 860 540" id="svgScene">
+          <g id="world" transform="translate(430, 128)"></g>
+        </svg>
 
         <div class="legend-bar">
           <div class="legend-items">

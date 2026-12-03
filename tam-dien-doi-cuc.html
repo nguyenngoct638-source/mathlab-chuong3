@@ -229,6 +229,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
+      margin-bottom: 14px;
     }
     .step-pill {
       padding: 10px 12px;
@@ -364,9 +365,9 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
     }
     .pair-bar-label {
       font-size: 12.5px;
@@ -490,9 +491,39 @@
       .nav-btns { gap: 8px; }
       .btn { padding: 9px 12px; font-size: 13px; }
     }
+
+    /* Touch Ergonomics & Embedded Hub Cleanup */
+    button, .btn-icon, .nav-link, .toggle-chip, .step-pill { -webkit-tap-highlight-color: transparent; }
+    button:active, .btn-icon:active, .toggle-chip:active, .step-pill:active { transform: scale(0.97); }
+    body.in-hub .topbar { min-height: 44px; padding: 6px 14px; }
+    body.in-hub .topbar .nav-link, body.in-hub .topbar span[style*="text-muted"] { display: none; }
+    body.in-hub .topbar-actions { width: auto; }
+    @media (pointer: coarse), (max-width: 1024px) {
+      .slider-wrap input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
+      .slider-wrap input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+      .toggle-chip input { width: 18px; height: 18px; }
+    }
+    @media (max-width: 1024px) {
+      .btn-icon, .nav-link, .toggle-chip, .pair-btn { min-height: 40px; padding: 8px 13px; }
+      .nav-btns .btn { min-height: 46px; font-size: 14.5px; border-radius: 10px; }
+      .step-pill { min-height: 52px; padding: 10px 12px; }
+    }
+    @media (max-width: 640px) {
+      .toggle-chip { flex: 1 1 calc(50% - 4px); justify-content: center; min-height: 42px; }
+      #resetCamBtn { width: 100%; justify-content: center; min-height: 42px; }
+      .pair-bar { gap: 8px; }
+      .pair-bar-label { width: 100%; }
+      .pair-btn { flex: 1 1 calc(33.33% - 6px); min-height: 42px; padding: 8px 6px; text-align: center; font-size: 12.5px; }
+      #dihedralSlideWrap { width: 100%; margin-left: 0 !important; gap: 8px; }
+      .slide-stops { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .stop-btn { min-height: 38px; padding: 6px 4px; text-align: center; }
+      #playSlideBtn { width: 100%; justify-content: center; min-height: 42px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); overflow-x: visible; gap: 8px; }
+    }
   </style>
 </head>
 <body>
+  <script>if (window.self !== window.top) document.body.classList.add('in-hub');</script>
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot"></span>
@@ -511,6 +542,9 @@
     <section>
       <div class="lesson-meta">Định nghĩa 3.5 · Đào Tam §1.3, tr. 85 · Hình 8 (H.28)</div>
       <h1 class="lesson-title">Góc tam diện đối cực S(a'b'c')</h1>
+
+      <!-- Step Timeline -->
+      <div class="timeline" id="timeline"></div>
 
       <div class="diagram-box">
         <div class="diagram-header">
@@ -537,10 +571,6 @@
           </div>
         </div>
 
-        <svg class="scene" viewBox="0 0 860 540" id="svgScene">
-          <g id="world" transform="translate(430, 282)"></g>
-        </svg>
-
         <div class="pair-bar" id="pairSelector">
           <span class="pair-bar-label">Đánh dấu góc nhị diện &amp; góc bù:</span>
           <button class="pair-btn active" data-pair="a">Cặp (A, α')</button>
@@ -562,6 +592,10 @@
             <button class="btn-icon" id="playSlideBtn" style="padding:4px 11px;border-radius:999px;font-weight:600">▶ Trượt</button>
           </div>
         </div>
+
+        <svg class="scene" viewBox="0 0 860 540" id="svgScene">
+          <g id="world" transform="translate(430, 282)"></g>
+        </svg>
 
         <div class="popout-2d" id="popout2DCard">
           <svg id="popout2DSvg" viewBox="-115 -95 230 190"></svg>
@@ -589,9 +623,6 @@
           <span>Kéo chuột xoay 3D · Cuộn chuột phóng to/thu nhỏ · Nét khuất tự động đứt</span>
         </div>
       </div>
-
-      <!-- Step Timeline -->
-      <div class="timeline" id="timeline"></div>
     </section>
 
     <!-- Right: Synchronized Sidebar -->

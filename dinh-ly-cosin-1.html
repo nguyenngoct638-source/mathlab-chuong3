@@ -248,6 +248,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
+      margin-bottom: 14px;
     }
     .step-pill {
       padding: 10px 12px;
@@ -449,9 +450,34 @@
       .nav-btns { gap: 8px; }
       .btn { padding: 9px 12px; font-size: 13px; }
     }
+
+    /* Touch Ergonomics & Embedded Hub Cleanup */
+    button, .btn-icon, .nav-link, .toggle-chip, .step-pill { -webkit-tap-highlight-color: transparent; }
+    button:active, .btn-icon:active, .toggle-chip:active, .step-pill:active { transform: scale(0.97); }
+    body.in-hub .topbar { min-height: 44px; padding: 6px 14px; }
+    body.in-hub .topbar .nav-link, body.in-hub .topbar span[style*="text-muted"] { display: none; }
+    body.in-hub .topbar-actions { width: auto; }
+    @media (pointer: coarse), (max-width: 1024px) {
+      .slider-wrap input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
+      .slider-wrap input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+      .toggle-chip input { width: 18px; height: 18px; }
+    }
+    @media (max-width: 1024px) {
+      .btn-icon, .nav-link, .toggle-chip { min-height: 40px; padding: 8px 13px; }
+      .snap-btn { min-width: 44px; min-height: 36px; padding: 6px 10px; font-size: 13px; }
+      .nav-btns .btn { min-height: 46px; font-size: 14.5px; border-radius: 10px; }
+      .step-pill { min-height: 52px; padding: 10px 12px; }
+    }
+    @media (max-width: 640px) {
+      .toggle-chip { flex: 1 1 calc(50% - 4px); justify-content: center; min-height: 42px; }
+      #resetCamBtn { flex: 1 1 calc(50% - 4px); justify-content: center; min-height: 42px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); overflow-x: visible; gap: 8px; }
+      .timeline .step-pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
+  <script>if (window.self !== window.top) document.body.classList.add('in-hub');</script>
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot"></span>
@@ -470,6 +496,9 @@
     <section>
       <div class="lesson-meta">Hình Học Không Gian Tổng Hợp · Góc Tam Diện S(abc)</div>
       <h1 class="lesson-title">Các trường hợp của Định lý Cosin thứ nhất</h1>
+
+      <!-- Case Timeline -->
+      <div class="timeline" id="timeline"></div>
 
       <div class="diagram-box">
         <div class="diagram-header">
@@ -536,9 +565,6 @@
           <span>Kéo chuột xoay 3D · Cuộn chuột phóng to/thu nhỏ</span>
         </div>
       </div>
-
-      <!-- Case Timeline -->
-      <div class="timeline" id="timeline"></div>
     </section>
 
     <!-- Right: Synchronized Sidebar -->

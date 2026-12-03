@@ -266,9 +266,29 @@
       .preset-btn { min-height: 36px; font-size: 12.5px; }
       .panel-note { font-size: 12.5px; }
     }
+
+    /* Touch Ergonomics & Embedded Hub Cleanup */
+    button, .btn-icon, .nav-link { -webkit-tap-highlight-color: transparent; }
+    button:active, .btn-icon:active { transform: scale(0.97); }
+    body.in-hub .topbar { min-height: 44px; padding: 6px 14px; }
+    body.in-hub .topbar .nav-link, body.in-hub .topbar span[style*="text-muted"] { display: none; }
+    body.in-hub .topbar-actions { width: auto; }
+    @media (pointer: coarse), (max-width: 1024px) {
+      .slider-wrap input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
+      .slider-wrap input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+    }
+    @media (max-width: 1024px) {
+      .btn-icon, .nav-link, .preset-btn { min-height: 40px; padding: 8px 13px; }
+    }
+    @media (max-width: 640px) {
+      .preset-btn { flex: 1 1 calc(33.33% - 6px); min-height: 42px; text-align: center; }
+      .controls-bar > span { width: 100%; margin-left: 0 !important; font-size: 12px; }
+      #resetCamBtn { width: 100%; justify-content: center; min-height: 42px; }
+    }
   </style>
 </head>
 <body>
+  <script>if (window.self !== window.top) document.body.classList.add('in-hub');</script>
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot"></span>
