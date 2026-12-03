@@ -153,7 +153,15 @@
       display: block;
     }
 
-    @media (max-width: 1200px) {
+    @media (min-width: 901px) and (max-width: 1280px) {
+      .sidebar { width: 225px; padding: 10px 8px; }
+      .group { margin-bottom: 12px; }
+      .group-title { font-size: 10.5px; padding: 3px 8px 4px; }
+      .nav-item { padding: 7px 9px; font-size: 12.5px; }
+      .nav-item small { font-size: 10.5px; }
+    }
+
+    @media (max-width: 900px) {
       .sidebar {
         position: fixed;
         top: 46px;
@@ -273,7 +281,7 @@
     const backdrop = document.getElementById("sidebarBackdrop");
     const viewer = document.getElementById("viewer");
     const directLink = document.getElementById("openDirectLink");
-    const isCompact = () => window.matchMedia("(max-width: 1200px)").matches;
+    const isCompact = () => window.matchMedia("(max-width: 900px)").matches;
 
     function closeMobileMenu() {
       sidebar.classList.remove("open");
